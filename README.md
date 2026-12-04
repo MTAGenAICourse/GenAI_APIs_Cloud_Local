@@ -3,10 +3,23 @@
 Hands-on labs for **Practical Applications of Generative AI** (The Academic College of Tel Aviv–Jaffa, 2026–2027), part 1 of the PAGA-2 session:
 call state-of-the-art models **in the cloud** (GPT-6.1 Sol, Claude Opus 5.5), then run open models **locally** with OpenVINO GenAI (text, vision, speech, images).
 
-**Part 2 — agents, MCP and Skills (Labs 11–23)** is in [Agents_MCP_Skills/](Agents_MCP_Skills/README.md):
+**Part 2 — agents, MCP and Skills (Labs 11–27)** is in [Agents_MCP_Skills/](Agents_MCP_Skills/README.md):
 LangGraph workflows, MCP servers and clients (including your local OpenVINO models as MCP tools for a GPT or Claude agent),
-Python Skills and Agent Skills (`SKILL.md`), and a multimodal capstone. Live demo run sheet:
+Python Skills and Agent Skills (`SKILL.md`), and a multimodal capstone. Labs 24–27 go from one agent to several:
+orchestration patterns, a supervisor with a human in the loop, and agents that talk over the A2A protocol. Live demo run sheet:
 [Agents_MCP_Skills/README_Workshop_Demo.md](Agents_MCP_Skills/README_Workshop_Demo.md).
+
+**Part 3 — customizing LLMs with RAG and fine-tuning (Labs 31–39)** is in [CustomLLM/](CustomLLM/README.md):
+retrieval-augmented generation from scratch, chunking, hybrid search with a reranker, agentic RAG, evaluation with a
+golden set and an LLM judge, a chat app with citations, and LoRA fine-tuning of a small model on the laptop's CPU,
+run with OpenVINO GenAI.
+
+| Session | Slides | Labs |
+| --- | --- | --- |
+| Cloud and local model APIs | [PAGA-2_LATEST.pptx](PAGA-2_LATEST.pptx) | 01–10, this folder |
+| Agents, MCP and Skills | [PAGA-3_Agents_MCP_Skills.pptx](Agents_MCP_Skills/PAGA-3_Agents_MCP_Skills.pptx) | 11–23, [Agents_MCP_Skills/](Agents_MCP_Skills/README.md) |
+| Orchestration and agent communication | [PAGA-4_Orchestration_Agent_Communication.pptx](Agents_MCP_Skills/PAGA-4_Orchestration_Agent_Communication.pptx) | 24–27, [Agents_MCP_Skills/](Agents_MCP_Skills/README_Orchestration.md) |
+| Customizing LLMs: RAG and fine-tuning | [PAGA-5_Custom_LLM_RAG_FineTuning.pptx](CustomLLM/PAGA-5_Custom_LLM_RAG_FineTuning.pptx) | 31–39, [CustomLLM/](CustomLLM/README.md) |
 
 **Step-by-step reproduction (expected output and timings for every lab) and the instructor's live demo run sheet:
 [README_Reproduce_Demo.md](README_Reproduce_Demo.md).**

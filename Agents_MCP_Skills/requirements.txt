@@ -1,9 +1,11 @@
-# Labs 11-23 (agents, MCP, Skills). Install from the repo root:
+# Labs 11-27 (agents, MCP, Skills, orchestration, A2A). Install from the repo root:
 #   pip install -r Agents_MCP_Skills/requirements.txt
 -r ../requirements.txt     # Part 1: openai, anthropic, openvino-genai, streamlit, ...
 
-langgraph>=1.0             # Labs 12, 20
+langgraph>=1.0             # Labs 12, 20, 25
 mcp>=1.20,<2               # Labs 14-18; mcp 2.x renamed FastMCP and changed the server API
+a2a-sdk[http-server]>=1.0,<2   # Labs 26-27; A2A protocol 1.0. The 0.x SDK used other class and method names
+uvicorn>=0.30              # Lab 26 serves the A2A agent with it
 duckduckgo_search>=8.0     # web_search tool (Labs 14, 15, 21)
 requests>=2.28.0
 truststore>=0.10.0         # OS certificate store behind corporate proxies

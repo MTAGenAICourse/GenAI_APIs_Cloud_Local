@@ -24,6 +24,7 @@ dreamlike_anime_1_0_ov/
 
 # --- Generated output ---
 output/
+CustomLLM/finetune_out/
 generated_images/
 temp/
 temp_video_*.mp4
