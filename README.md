@@ -6,13 +6,14 @@ call state-of-the-art models **in the cloud** (GPT-6.1 Sol, Claude Opus 5.5), th
 **Part 2 — agents, MCP and Skills (Labs 11–27)** is in [Agents_MCP_Skills/](Agents_MCP_Skills/README.md):
 LangGraph workflows, MCP servers and clients (including your local OpenVINO models as MCP tools for a GPT or Claude agent),
 Python Skills and Agent Skills (`SKILL.md`), and a multimodal capstone. Labs 24–27 go from one agent to several:
-orchestration patterns, a supervisor with a human in the loop, and agents that talk over the A2A protocol. Live demo run sheet:
-[Agents_MCP_Skills/README_Workshop_Demo.md](Agents_MCP_Skills/README_Workshop_Demo.md).
+orchestration patterns, a supervisor with a human in the loop, and agents that talk over the A2A protocol. Live demo run sheets:
+[README_Workshop_Demo.md](Agents_MCP_Skills/README_Workshop_Demo.md) (Labs 11–23) and
+[README_Orchestration_Demo.md](Agents_MCP_Skills/README_Orchestration_Demo.md) (Labs 24–27).
 
-**Part 3 — customizing LLMs with RAG and fine-tuning (Labs 31–39)** is in [CustomLLM/](CustomLLM/README.md):
+**Part 3 — customizing LLMs with RAG and fine-tuning (Labs 31–40)** is in [CustomLLM/](CustomLLM/README.md):
 retrieval-augmented generation from scratch, chunking, hybrid search with a reranker, agentic RAG, evaluation with a
 golden set and an LLM judge, a chat app with citations, and LoRA fine-tuning of a small model on the laptop's CPU,
-run with OpenVINO GenAI.
+run with OpenVINO GenAI. Live demo run sheet: [CustomLLM/README_Custom_Demo.md](CustomLLM/README_Custom_Demo.md).
 
 | Session | Slides | Labs |
 | --- | --- | --- |
@@ -20,6 +21,7 @@ run with OpenVINO GenAI.
 | Agents, MCP and Skills | [PAGA-3_Agents_MCP_Skills.pptx](Agents_MCP_Skills/PAGA-3_Agents_MCP_Skills.pptx) | 11–23, [Agents_MCP_Skills/](Agents_MCP_Skills/README.md) |
 | Orchestration and agent communication | [PAGA-4_Orchestration_Agent_Communication.pptx](Agents_MCP_Skills/PAGA-4_Orchestration_Agent_Communication.pptx) | 24–27, [Agents_MCP_Skills/](Agents_MCP_Skills/README_Orchestration.md) |
 | Customizing LLMs: RAG and fine-tuning | [PAGA-5_Custom_LLM_RAG_FineTuning.pptx](CustomLLM/PAGA-5_Custom_LLM_RAG_FineTuning.pptx) | 31–39, [CustomLLM/](CustomLLM/README.md) |
+| Customizing LLMs with LangChain: RAG step by step, and fine-tuning with images | [PAGA-6-Custom.pptx](PAGA-6-Custom.pptx) | Examples in [MTAGenAICourse/CustomLLM](https://github.com/MTAGenAICourse/CustomLLM) and [OPENVINO-GENAI-SAMPLES](https://github.com/MTAGenAICourse/OPENVINO-GENAI-SAMPLES/blob/main/README_IMAGE_GENERATION.md) |
 
 **Step-by-step reproduction (expected output and timings for every lab) and the instructor's live demo run sheet:
 [README_Reproduce_Demo.md](README_Reproduce_Demo.md).**

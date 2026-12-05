@@ -14,6 +14,9 @@ python Agents_MCP_Skills/Agents_lab26_a2a_agent_server.py --agent cost          
 python Agents_MCP_Skills/Agents_lab27_a2a_orchestrator.py                       # starts both Lab 26 agents itself
 ```
 
+Presenting these labs live: [README_Orchestration_Demo.md](README_Orchestration_Demo.md) is the instructor's run sheet
+(commands in order, what to point at, what to say, measured times).
+
 ---
 
 ## Setup

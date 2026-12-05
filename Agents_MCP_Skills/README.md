@@ -9,7 +9,8 @@ Part 1 (Labs 01–10: cloud APIs and local OpenVINO models) is in the [repo root
 Slides: [PAGA-3_Agents_MCP_Skills.pptx](PAGA-3_Agents_MCP_Skills.pptx) (21 slides, Labs 11–23 in lab order) and
 [PAGA-4_Orchestration_Agent_Communication.pptx](PAGA-4_Orchestration_Agent_Communication.pptx) (22 slides, Labs 24–27).
 Speaker notes for presenting it, slide by slide with the concepts to highlight in each lab: [PAGA-3_HandsOn_Speaker_Notes.md](PAGA-3_HandsOn_Speaker_Notes.md).
-Reproduce every lab, and the instructor's live demo run sheet: [README_Workshop_Demo.md](README_Workshop_Demo.md).
+Reproduce every lab, and the instructor's live demo run sheets: [README_Workshop_Demo.md](README_Workshop_Demo.md) (PAGA-3, Labs 11–23)
+and [README_Orchestration_Demo.md](README_Orchestration_Demo.md) (PAGA-4, Labs 24–27).
 
 ## Labs
 

@@ -1,4 +1,4 @@
-# Customizing LLMs: RAG and fine-tuning (Labs 31–39)
+# Customizing LLMs: RAG and fine-tuning (Labs 31–40)
 
 Part 3 of the course labs. A general model knows nothing about your company, your course or your project.
 Two ways to change that:
@@ -12,7 +12,8 @@ files, 30,794 characters), and every claim is measured on the same 30 questions 
 
 Part 1 (Labs 01–10: cloud APIs and local OpenVINO models) is in the [repo root](../README.md);
 Part 2 (Labs 11–27: agents, MCP, Skills, orchestration) is in [Agents_MCP_Skills/](../Agents_MCP_Skills/README.md).
-Slides: [PAGA-5_Custom_LLM_RAG_FineTuning.pptx](PAGA-5_Custom_LLM_RAG_FineTuning.pptx), in lab order, with speaker notes on every slide.
+Slides: [PAGA-5_Custom_LLM_RAG_FineTuning.pptx](PAGA-5_Custom_LLM_RAG_FineTuning.pptx), Labs 31–39 in lab order, with speaker notes on every slide.
+The instructor's live demo run sheet: [README_Custom_Demo.md](README_Custom_Demo.md).
 
 ## Labs
 
@@ -29,6 +30,7 @@ Slides: [PAGA-5_Custom_LLM_RAG_FineTuning.pptx](PAGA-5_Custom_LLM_RAG_FineTuning
 | 37 | `Custom_lab37_finetune_dataset.py` | Build a training set by distillation: a large cloud model writes and labels support tickets | `python CustomLLM/Custom_lab37_finetune_dataset.py --scale 0.1 --out-dir output/tickets_trial` |
 | 38 | `Custom_lab38_finetune_lora.py` | LoRA fine-tuning of Qwen3-0.6B on the CPU with PyTorch + PEFT | `python CustomLLM/Custom_lab38_finetune_lora.py --quick` |
 | 39 | `Custom_lab39_finetune_openvino.py` | Run the adapter with OpenVINO GenAI; compare base, rules-in-prompt and tuned | `python CustomLLM/Custom_lab39_finetune_openvino.py` |
+| 40 | `Custom_lab40_embedders.py` | **Add-on.** Embedders that are not OpenVINO: a PyTorch model with sentence-transformers and a cloud embeddings API, in the same index | `python CustomLLM/Custom_lab40_embedders.py` |
 
 `rag_core.py` is the shared module of Labs 32–36: three chunkers, the local embedder, BM25 written out,
 RRF fusion, the reranker, one `Retriever` with four modes (`vector`, `bm25`, `hybrid`, `hybrid+rerank`), the answer
@@ -59,6 +61,7 @@ hf download OpenVINO/Qwen3-0.6B-fp16-ov --local-dir Qwen3-0.6B-fp16-ov
 | 37 | the Lab 01 `.env` keys (the teacher model). Optional: the dataset it writes is already in [finetune_data/](finetune_data/) |
 | 38 | `torch`, `transformers`, `peft` (in `requirements.txt`). Downloads `Qwen/Qwen3-0.6B` (about 1.4 GB) to your Hugging Face cache on first run |
 | 39 | `Qwen3-0.6B-fp16-ov` and the adapter that Lab 38 writes to `CustomLLM/finetune_out/` |
+| 40 | `bge-base-en-v1.5-int8-ov` for the first row; `pip install sentence-transformers` for the PyTorch rows; an embeddings deployment on your Foundry resource (for example `text-embedding-3-large`) and the Lab 01 `.env` keys for the cloud rows. A row whose model or deployment is missing is skipped |
 
 The model folders and `CustomLLM/finetune_out/` are git-ignored. The embedding, reranking and fine-tuned models run
 with OpenVINO GenAI on the CPU; set `LAB_DEVICE=GPU` to try the integrated GPU in Labs 32–36.
@@ -96,6 +99,26 @@ heading path in front of the chunk) is nearly free. No chunker fixes multi-hop q
 | **hybrid + rerank** | **0.96** | **0.93** | 0.83 | 670 |
 
 On this corpus fusion alone did not beat vector search; the reranker gave the gain, and it costs about 0.7 s per query on the CPU.
+
+**Lab 40 — the same index with other embedders** (118 chunks, vector search only, top 3; measured 2026-12-05)
+
+| Embedder | Runs | Vector length | Embed 118 chunks | ms per query | Recall@3 | Hit@3 | MRR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| bge-base-en-v1.5 int8, OpenVINO GenAI (Labs 32–36) | laptop | 768 | 2.8 s | 9 | 0.85 | 0.81 | 0.85 |
+| BAAI/bge-base-en-v1.5, sentence-transformers (PyTorch) | laptop | 768 | 4.0 s | 19 | 0.85 | 0.81 | 0.85 |
+| BAAI/bge-small-en-v1.5, sentence-transformers | laptop | 384 | 1.2 s | 10 | 0.89 | 0.85 | 0.82 |
+| all-MiniLM-L6-v2, sentence-transformers | laptop | 384 | 0.6 s | 6 | 0.80 | 0.74 | 0.72 |
+| text-embedding-3-large, embeddings API | cloud | 3072 | 3.7 s | 319 | 0.93 | 0.89 | 0.88 |
+| text-embedding-3-large, `dimensions=256` | cloud | 256 | 1.9 s | 280 | 0.93 | 0.89 | 0.87 |
+| text-embedding-3-large, `dimensions=64` | cloud | 64 | 1.8 s | 283 | 0.78 | 0.74 | 0.71 |
+
+To the retriever an embedder is two methods, `embed_documents(texts)` and `embed_query(text)`, that return unit-length
+vectors; Lab 40 writes them for sentence-transformers and for the OpenAI embeddings API in about 15 lines each. The
+int8 OpenVINO model scores the same as its original PyTorch weights and answers a query in half the time. The cloud
+model found one or two more questions and sent 8,123 tokens (every chunk and every question) to the API; cut to 256
+numbers per vector it scored the same with a twelfth of the index, and at 64 it lost ground. One question is about
+4 points here, so bge-small at 0.85 and bge-base at 0.81 are one question apart. Without the query instruction the
+PyTorch bge-base row was 0.87 / 0.81 / 0.86: on this corpus the instruction made no measurable difference.
 
 **Lab 35 — four systems, 30 questions** (3 chunks per search; the full run took 192 s)
 
@@ -180,6 +203,9 @@ rules now live in the weights: when the runbook changes, the dataset and the tra
   the adapter at weight 1.0; if you change `lora_alpha`, pass `alpha / r` as the weight in `AdapterConfig(adapter, weight)`.
 - **Fine-tuning time.** The full Lab 38 run took 26 minutes here; `--quick` (1 epoch) takes about 10 and already
   learns the JSON format. Rebuilding the dataset with Lab 37 changes the tickets, so the Lab 38–39 numbers move.
+- **Changing the embedder means re-indexing.** Vectors from two embedding models cannot be compared, and they often
+  differ in length. Check three things for a new model: whether queries need a prefix, how many tokens it reads
+  (longer text is cut off without an error), and where the text is sent. Lab 40 shows all three.
 - **Change one thing, then measure.** `python CustomLLM/Custom_lab35_rag_eval.py --systems naive advanced` takes
   about two minutes. If the number you care about did not move, the change did not help.
 - **Your own documents.** Put Markdown files in a folder and pass it to `build_retriever(folder=...)`, or upload them
