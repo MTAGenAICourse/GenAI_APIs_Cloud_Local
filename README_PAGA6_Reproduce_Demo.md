@@ -54,7 +54,7 @@ repository with `.venv`. `$R` is the path of this repository. Setup for both is 
 | 8 | 24 | A | `streamlit run rag_streamlit.py` | a chat page; answers with a `Sources:` line | page in 6 s; 3–5 s per answer |
 | 9 | 24 | A | `python rag_web_interface.py` | `Initialized! Loaded 3 documents, created 7 chunks`; answer with the retrieved chunks beside it | page in 6 s |
 | 10 | 25–26 | A | `python $R\paga6_demo_checks.py evaluate` | `Passed: 2 (40.0%)`, relevance 0.30, source accuracy 1.00; five correct answers | 13 s |
-| 11 | 20 | B | `python CustomLLM/Custom_lab40_embedders.py` | five rows; hit 0.74 / 0.85 / 0.81 / 0.89 / 0.89 | 42 s (measured 2026-12-05) |
+| 11 | 20 | B | `python CustomLLM/Custom_lab40_embedders.py --embedders st-minilm st openvino cloud cloud-256` | five rows; hit 0.74 / 0.85 / 0.81 / 0.89 / 0.89 | 49 s |
 | 11 | 27 | B | `python CustomLLM/Custom_lab35_rag_eval.py --limit 1` | 6 questions × 4 systems | 41 s (measured 2026-12-05) |
 | 12–15 | 33–36 | B | the picture script of [Before class](#before-class-about-35-minutes-most-of-it-waiting), item 5 | 12 pictures in `output\paga6`, the same pixels as on the slides | 19 min in total |
 | 16 | 37 | B | `python CustomLLM/Custom_lab39_finetune_openvino.py --limit 15` | adapter OFF / ON on one ticket; 0% / 40% / 87% | 120 s (measured 2026-12-05) |
@@ -504,11 +504,16 @@ Running `python rag_evaluation.py` by itself prints only how to use it.
 Terminal B, at the root of this repository with `.venv` active and `$env:NO_PROXY += ",.openai.azure.com"`:
 
 ```powershell
-python CustomLLM/Custom_lab40_embedders.py            # slide 20; 42 s
+python CustomLLM/Custom_lab40_embedders.py --embedders st-minilm st openvino cloud cloud-256   # slide 20; 49 s
 type output\lab35_rag_eval.md                         # slide 27; the saved report of the full run
 ```
 
-- **Expect:** the five rows of slide 20; the four systems of slide 27 (correct 0.13 / 0.73 / 0.90 / 1.00).
+- **Expect:** the five rows of slide 20, hit 0.74 / 0.85 / 0.81 / 0.89 / 0.89 (measured again 2026-12-06; the
+  milliseconds per query vary with the load of the laptop); the four systems of slide 27 (correct 0.13 / 0.73 /
+  0.90 / 1.00).
+- Keep the `--embedders` list. Without it the script prints its default rows, which have
+  `BAAI/bge-base-en-v1.5` through sentence-transformers (hit 0.81) where the slide has `BAAI/bge-small-en-v1.5`
+  (hit 0.85).
 - If the Lab 35 report is not on disk, `python CustomLLM/Custom_lab35_rag_eval.py` writes it in 2.5 minutes.
   Run sheet for these labs: [CustomLLM/README_Custom_Demo.md](CustomLLM/README_Custom_Demo.md).
 
