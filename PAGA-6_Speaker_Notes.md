@@ -16,12 +16,10 @@ How this file relates to the others:
   students.
 - **The notes inside the .pptx:** the same content as continuous prose, for the presenter view.
 
-Which code these notes describe. Slides 7 and 8 describe the `main` branch of `MTAGenAICourse/CustomLLM`. On
-6 December 2026 a pull request with the four changes of slide 8 is open there (branch
-`fix/run-on-current-packages`, pull request #1). Demo from that branch. The one-line import fix for the image
-script (slides 33 and 38) is on branch `fix/openvino-2026-imports` of `MTAGenAICourse/OPENVINO-GENAI-SAMPLES`
-(pull request #1, also open on 6 December 2026). Until the pull requests are merged, students on `main` make the
-changes by hand, as the slides show.
+Which code these notes describe: the `main` branch of `MTAGenAICourse/CustomLLM` and of
+`MTAGenAICourse/OPENVINO-GENAI-SAMPLES`. The four changes of slide 8 and the import fix of slide 33 were merged
+into `main` on 6 December 2026 (pull request #1 in each repository). Students with an older clone run
+`git pull` first.
 
 ---
 
@@ -80,8 +78,8 @@ about your style, so how do you customize it? Two answers: retrieval-augmented g
 - Every output, number and picture on the slides comes from running the course examples, with gpt-5.4 and
   text-embedding-3-large on Microsoft Foundry and Stable Diffusion 1.5 on a laptop CPU.
 
-**Before you speak** (run sheet, "Before class"): the demo terminal is on branch `fix/run-on-current-packages` of
-CustomLLM, the setup check has run, and the terminal has no stray `OPENAI_API_KEY` variable (see slide 7).
+**Before you speak** (run sheet, "Before class"): the demo terminal is in an up-to-date clone of CustomLLM, the
+setup check has run, and the terminal has no stray `OPENAI_API_KEY` variable (see slide 7).
 
 **Bridge:** "Here is the path through the session, and where the code is."
 
@@ -216,28 +214,22 @@ sample documents.*
 
 ## Slide 7: Set up the development environment
 
-**Concepts:** clone, virtual environment, install, key in `.env`. The same code talks to api.openai.com or to a
-Microsoft Foundry resource; `OPENAI_BASE_URL` decides which. The slide shows the `main` branch.
+**Concepts:** clone, virtual environment, install, key and model names in `.env`. The same code talks to
+api.openai.com or to a Microsoft Foundry resource; `OPENAI_BASE_URL` decides which.
 
 **Say:**
 
 - Do this now: clone the repository, create a virtual environment, activate it, and
-  `pip install -r requirements.txt`.
-- The key goes into a file named `.env` in the project folder; the scripts read it with `load_dotenv()`. Never
-  commit `.env`. Add it to `.gitignore` before the first commit: a key pushed to GitHub must be replaced.
+  `pip install -r requirements.txt`. Streamlit is included.
+- Copy `.env.example` to `.env` and fill in your values; the scripts read it with `load_dotenv()`. The
+  repository's `.gitignore` already excludes `.env`. Never commit it: a key pushed to GitHub must be replaced.
 - With a key from api.openai.com, the line `OPENAI_API_KEY=<your key>` is enough. With Microsoft Foundry, which
-  is what the course uses, add `OPENAI_BASE_URL` with the address of your resource followed by `openai/v1/`.
-- What the slide says about `main`: Streamlit is not in `requirements.txt`, so `pip install streamlit` is a
-  separate line, and the README names a `.env.example` file that is not in the repository, so you create `.env`
-  yourself.
-- What is different on branch `fix/run-on-current-packages` (pull request #1, open on 6 December 2026):
-  Streamlit is in `requirements.txt`, `.env.example` exists, and the model names are read from `.env`
-  (`OPENAI_CHAT_MODEL`, `OPENAI_EMBEDDING_MODEL`; the defaults are the old names). "I demo from that branch.
-  Until it is merged, on `main` you make the four changes of the next slide by hand."
-- Checked on 5 December 2026 with Python 3.14, langchain 1.5.2, langchain-openai 1.8.7, faiss-cpu 1.16.1 and
-  gradio 6.33: the installation is clean and all six scripts import. On `main` they do not yet run to the end
-  as written; the next slide shows why.
-- Behind a corporate proxy, add `.openai.azure.com` to `NO_PROXY`, and `localhost` for the Gradio page.
+  is what the course uses, add three lines: `OPENAI_BASE_URL` with the address of your resource followed by
+  `openai/v1/`, and `OPENAI_CHAT_MODEL` and `OPENAI_EMBEDDING_MODEL` with the names of your deployments. Here
+  they are gpt-5.4 and text-embedding-3-large. "The next slide shows what happens without those two names."
+- Checked on 6 December 2026 with Python 3.14, langchain 1.5.2, langchain-openai 1.8.7, faiss-cpu 1.16.1,
+  gradio 6.33 and streamlit 1.68: the installation is clean (about 4 minutes) and every script runs to the end.
+- Behind a corporate proxy, add `.openai.azure.com` to `NO_PROXY`, and `localhost` for the web pages.
 
 **Watch out:** if the terminal already has an `OPENAI_API_KEY` environment variable, it wins over the one in
 `.env`, because `load_dotenv()` does not override. With a Foundry address in `OPENAI_BASE_URL`, every call then
@@ -246,38 +238,36 @@ fails with `401 Access denied due to invalid subscription key`. Fix for the demo
 
 **Show:** run sheet, "Before class" (the settings check of terminal A).
 
-**Bridge:** "It installs and it imports. Now see what happens when a script calls a model."
+**Bridge:** "It installs. Now see what happens when a script calls a model it cannot find."
 
 ---
 
 ## Slide 8: The 2025 examples on today's packages
 
-**Concepts:** importing is not running. On `main`, all six scripts import, five stop at the first model call,
-and four small changes make them run.
+**Concepts:** importing is not running. As written in 2025, all six scripts imported and five stopped at the
+first model call. Four changes, on `main` since 6 December 2026, make them run; the one thing left to the
+student is to name their own models in `.env`.
 
 **Say:**
 
-- The examples were written in December 2025. Run unchanged on today's packages, they import without errors.
-  Then every script that calls a model stops with the 404 at the top of the slide: "The API deployment for this
-  resource does not exist."
-- The reason: the code asks for `gpt-3.5-turbo` and for `text-embedding-3-small` by name, and neither is deployed
-  on the course's Foundry resource.
-- Change 1: replace the chat model name (`MODEL_NAME` / `model_name`, in five scripts) with the name of your own
-  chat deployment. Here that is gpt-5.4.
-- Change 2: replace the embedding model name (in `rag_chatbot.py`, `rag_educational.py` and
-  `rag_web_interface.py`) with your embeddings deployment. Here that is text-embedding-3-large. The scripts that
-  create `OpenAIEmbeddings` without a name use text-embedding-ada-002, which is deployed, so they need no change.
-- Change 3: `pip install streamlit`, once, in the virtual environment.
-- Change 4, only for the Gradio page: Gradio 6 wants the chat history as messages with a role and a content, so
-  the three lines at the bottom replace one line in `ask_question()` of `rag_web_interface.py`. Without that
-  edit the page starts, but the chat shows the word "Error".
-- The four changes are on branch `fix/run-on-current-packages` (pull request #1, open on 6 December 2026). On
-  that branch the two model names come from `.env` (`OPENAI_CHAT_MODEL`, `OPENAI_EMBEDDING_MODEL`), Streamlit is
-  in `requirements.txt`, the Gradio chat-history edit is in the file, and `.env.example` exists. "I demo from
-  that branch. Until it is merged, students on `main` make the four changes by hand as this slide shows."
-- What was tested: the fixes were tested on that branch by running the edited files directly: the educational
-  demo, the terminal chatbot, the evaluation, the OpenAI and Azure providers, the Streamlit page and the Gradio
-  page.
+- The examples were written in December 2025. Run unchanged on today's packages, they imported without errors.
+  Then every script that calls a model stopped with the 404 at the top of the slide: "The API deployment for
+  this resource does not exist."
+- The reason: the code asked for `gpt-3.5-turbo` and for `text-embedding-3-small` by name, and neither is
+  deployed on the course's Foundry resource.
+- Changes 1 and 2: the chat model and the embedding model are now read from `.env`, as `OPENAI_CHAT_MODEL` and
+  `OPENAI_EMBEDDING_MODEL`. Set them to your own deployments; here gpt-5.4 and text-embedding-3-large.
+- "Without those two lines the scripts still use the 2025 names, so on a Foundry resource you still get exactly
+  this 404. That is the one thing you have to do." `rag_streamlit.py` and `rag_chatbot_advanced.py` default to
+  text-embedding-ada-002, which is deployed.
+- Change 3: Streamlit is in `requirements.txt`; in 2025 it was missing.
+- Change 4, for the Gradio page: Gradio 6 wants the chat history as messages with a role and a content, the
+  lines at the bottom of the slide, in `ask_question()` of `rag_web_interface.py`. Without it the page started,
+  but the chat showed the word "Error".
+- The four changes were merged into `main` on 6 December 2026 (pull request #1). "If you cloned before that,
+  run `git pull`."
+- What was tested: every script with these changes: the educational demo, the terminal chatbot, the
+  evaluation, the OpenAI and Azure providers, the Streamlit page and the Gradio page.
 - What is still not tested: api.openai.com (where the old model names may still exist), the Gradio 4/5 code
   path, Gemini and Ollama.
 
@@ -754,8 +744,8 @@ tab shows the retrieved chunks next to the answer.
   habit I asked for: look at what was retrieved." Setup sets the chunk size and builds the index. How It Works
   and Experiments explain the pipeline.
 - Both screenshots were taken on 5 December 2026 with the TechStart documents.
-- The Gradio page needs the three-line edit of slide 8 (it is already in the file on the fix branch). Without
-  it the chat shows "Error".
+- The Gradio page has the chat-history change of slide 8 since 6 December 2026. In an older clone the chat
+  shows "Error": `git pull`.
 - Both pages start a local server. The Gradio page keeps `share=False`, so nothing is published to the internet.
 - For the project, either framework is fine. Choose one and add what your users need.
 
@@ -1010,11 +1000,10 @@ starts from it. Four parameters: prompt, image, strength, guidance scale.
 - "No training loop, no loss, no weights saved: the model that draws picture two is exactly the model that drew
   picture one."
 - Without the `--training-dir` argument, the script is plain text-to-image.
-- Practical note: with OpenVINO 2026 the original script stops at the import with `ModuleNotFoundError`, because
-  the module `openvino.runtime` no longer exists. Change `import openvino.runtime as ov` to
-  `import openvino as ov`.
-- That one-line fix is on branch `fix/openvino-2026-imports` of `MTAGenAICourse/OPENVINO-GENAI-SAMPLES` (pull
-  request #1, open on 6 December 2026). Until it is merged, students make the change by hand.
+- Practical note: with OpenVINO 2026 the original script stopped at the import with `ModuleNotFoundError`,
+  because the module `openvino.runtime` no longer exists. Since 6 December 2026 `main` of
+  `MTAGenAICourse/OPENVINO-GENAI-SAMPLES` has `import openvino as ov` (pull request #1). An older clone needs
+  `git pull`.
 
 **Show:** run sheet, step 12 (the script and the pixel average of the folder).
 
@@ -1160,8 +1149,7 @@ contribute, the style, or the colours and the layout?
 - Each picture takes about 45–80 s on a laptop CPU at 20 steps. The model is the Stable Diffusion 1.5 folder
   downloaded for Lab 09; any Stable Diffusion model in OpenVINO format works the same way, including the anime
   model named in last year's slides.
-- First apply the one-line import fix of slide 33, or use branch `fix/openvino-2026-imports` of
-  `MTAGenAICourse/OPENVINO-GENAI-SAMPLES` (pull request #1, open on 6 December 2026), where it is already made.
+- First run `git pull` in the samples clone, so that it has the import fix of slide 33.
 - Exercise 1: plain generation, text only, no folder.
 - Exercise 2: add a folder of reference images with `--training-dir` and `--strength 0.6`. Start with one image
   in the folder; then put three in and see what the blend does.

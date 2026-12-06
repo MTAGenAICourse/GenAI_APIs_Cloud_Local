@@ -20,17 +20,17 @@ Everything a chat model writes changes from run to run: the wording of answers a
 
 PAGA-6 uses two other repositories of the course, not the labs of this one.
 
-| What | Repository | Branch to use on 2026-12-06 |
+| What | Repository | Branch |
 | --- | --- | --- |
-| The six RAG scripts (slides 6–27) | [MTAGenAICourse/CustomLLM](https://github.com/MTAGenAICourse/CustomLLM) | `fix/run-on-current-packages` ([pull request 1](https://github.com/MTAGenAICourse/CustomLLM/pull/1)) |
-| The image script (slides 33–38) | [MTAGenAICourse/OPENVINO-GENAI-SAMPLES](https://github.com/MTAGenAICourse/OPENVINO-GENAI-SAMPLES) | `fix/openvino-2026-imports` ([pull request 1](https://github.com/MTAGenAICourse/OPENVINO-GENAI-SAMPLES/pull/1)) |
+| The six RAG scripts (slides 6–27) | [MTAGenAICourse/CustomLLM](https://github.com/MTAGenAICourse/CustomLLM) | `main` |
+| The image script (slides 33–38) | [MTAGenAICourse/OPENVINO-GENAI-SAMPLES](https://github.com/MTAGenAICourse/OPENVINO-GENAI-SAMPLES) | `main` |
 | Labs 35, 39 and 40 (slides 20, 27, 37) and the helper | this repository | `main` |
 
-The two branches hold the fixes that slides 8 and 33 describe. On `main` of CustomLLM, five of the six scripts stop
-with a 404 on a Foundry resource, the Gradio chat shows "Error", and Streamlit is not installed; on `main` of the
-samples, the image script stops at `import openvino.runtime`. **Once the two pull requests are merged, clone `main`
-(leave out `-b ...`) and everything below stays the same.** Students who work on `main` before the merge make the
-changes by hand, as slides 8 and 33 show.
+The fixes that slides 8 and 33 describe were merged into `main` of both repositories on 6 December 2026
+([CustomLLM pull request 1](https://github.com/MTAGenAICourse/CustomLLM/pull/1),
+[OPENVINO-GENAI-SAMPLES pull request 1](https://github.com/MTAGenAICourse/OPENVINO-GENAI-SAMPLES/pull/1)). The
+steps below were run on the branches of those pull requests, which hold the same files as `main` after the merge.
+A clone made before 6 December 2026 has the old code: run `git pull` in it first.
 
 ---
 
@@ -87,8 +87,8 @@ in an older copy of the examples is touched.
 
 ```powershell
 mkdir $HOME\paga6; cd $HOME\paga6
-git clone -b fix/run-on-current-packages https://github.com/MTAGenAICourse/CustomLLM.git
-git clone --depth 1 -b fix/openvino-2026-imports https://github.com/MTAGenAICourse/OPENVINO-GENAI-SAMPLES.git
+git clone https://github.com/MTAGenAICourse/CustomLLM.git
+git clone --depth 1 https://github.com/MTAGenAICourse/OPENVINO-GENAI-SAMPLES.git
 cd CustomLLM
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -205,8 +205,8 @@ step 7. Use the names of your own deployments if they differ.
 
 ### Step 1. What the 2025 code does on today's resource (slide 8)
 
-The branch reads the model names from `.env`. One variable in the terminal puts back the name that `main` has in
-the code, and shows the error of slide 8:
+The scripts read the model names from `.env`. One variable in the terminal puts back the 2025 default, and shows
+the error of slide 8:
 
 ```powershell
 cd techcorp
@@ -231,7 +231,7 @@ cd ..
 - **Point at:**
   - Loading and splitting work: they need no model. The first model call is the embedding of the chunks.
   - The message says *deployment*. On Foundry a model is reached under the name you deployed it with.
-  - The fix on slide 8, rows 1 and 2, and where the branch puts it: `Config` in `rag_chatbot.py` reads
+  - The fix on slide 8, rows 1 and 2, and where it is in the code: `Config` in `rag_chatbot.py` reads
     `OPENAI_CHAT_MODEL` and `OPENAI_EMBEDDING_MODEL`.
 - **On your own resource** the old name may exist, and then there is no error to show. Skip the step.
 - The run leaves `techcorp\documents\` with the chatbot's own sample files. Step 6 uses them.
@@ -455,7 +455,7 @@ python rag_web_interface.py
 - **Expect:** an answer with 20 days, and beside it the retrieved chunks, the first from `hr_policy.txt`
   ("PAID TIME OFF - Years 1-2: 15 days PTO - Years 3-5: 20 days PTO ...").
 - **Point at:** the retrieved chunks next to the answer. This is the habit of slide 19 built into the page.
-- On `main` before the merge, the answer box shows "Error": slide 8, row 4.
+- In a clone made before 6 December 2026, the answer box shows "Error": slide 8, row 4. Run `git pull`.
 
 ---
 
@@ -596,7 +596,7 @@ python CustomLLM/Custom_lab39_finetune_openvino.py --limit 15
 | Symptom | Fix |
 | --- | --- |
 | `401 - Access denied due to invalid subscription key` | An `OPENAI_API_KEY` set in the terminal or in Windows is used instead of the one in `.env`: `Remove-Item Env:OPENAI_API_KEY` in this terminal |
-| `404 - The API deployment for this resource does not exist` | `OPENAI_CHAT_MODEL` or `OPENAI_EMBEDDING_MODEL` in `.env` is not the name of a deployment on your resource. On `main`: slide 8 |
+| `404 - The API deployment for this resource does not exist` | `OPENAI_CHAT_MODEL` or `OPENAI_EMBEDDING_MODEL` is missing from `.env` (the scripts then use the 2025 names) or is not the name of a deployment on your resource: slide 8 |
 | `403 Public access is disabled` | The terminal still uses the corporate proxy: `$env:NO_PROXY += ",.openai.azure.com"` |
 | "Enter your OpenAI API key:" | No `.env` in the clone, or you removed `OPENAI_API_KEY` and `.env` has none. See *Set up once* |
 | Answers come from the wrong company, or the evaluation shows source accuracy 0.00 | The folder holds the other sample set. Root of the clone: TechStart (written by `rag_educational.py`). `techcorp\`: TechCorp. Delete `documents` and the `vectorstore*` folders and run the right script first |
@@ -604,11 +604,11 @@ python CustomLLM/Custom_lab39_finetune_openvino.py --limit 15
 | An error about vector dimensions after changing the embedding model | Same fix: an index belongs to one embedding model |
 | `paga6_demo_checks.py`: "No .txt files in documents" | Run `python rag_educational.py` once in that folder |
 | `paga6_demo_checks.py`: `ModuleNotFoundError: langchain_openai` | You are in this repository's `.venv`. The first five commands need the CustomLLM environment (terminal A) |
-| Gradio chat shows "Error" | You are on `main` before the merge: slide 8, row 4 |
+| Gradio chat shows "Error" | The clone is from before 6 December 2026: `git pull` (slide 8, row 4) |
 | The Gradio or Streamlit page does not open behind the proxy | Add `localhost,127.0.0.1` to `NO_PROXY` in that terminal; for Streamlit, open the printed address by hand |
 | Streamlit: port already in use | `streamlit run rag_streamlit.py --server.port 8502` |
 | `Activate.ps1 cannot be loaded because running scripts is disabled` | `Set-ExecutionPolicy -Scope Process Bypass` |
-| Image script: `ModuleNotFoundError: No module named 'openvino.runtime'` | You are on `main` of the samples before the merge. Change that line to `import openvino as ov` (slide 33) |
+| Image script: `ModuleNotFoundError: No module named 'openvino.runtime'` | The samples clone is from before 6 December 2026: `git pull` (slide 33) |
 | Image script: the model folder is not found | Run it from the root of this repository; the model is `stable-diffusion-v1-5-int8-ov` of Lab 09 |
 | A picture takes several minutes | Other programs are using the CPU. Close the browser tabs with the Streamlit and Gradio pages and stop any other lab |
 
@@ -623,9 +623,11 @@ python CustomLLM/Custom_lab39_finetune_openvino.py --limit 15
   Streamlit page and the *How It Works* and *Experiments* tabs of the Gradio page were not used. One of two
   automated attempts on the Streamlit page timed out in the test script; the cause was not determined, and the
   second attempt showed both answers.
-- **`python -m venv venv` with the Python that is first on your PATH.** The test used Python 3.14 by its full path.
-- **Lab 35, Lab 39 and the full Lab 40 table** were not run again on 2026-12-06; their numbers are from
-  2026-12-05. The two single-model Lab 40 rows in step 4 were run on 2026-12-06.
+- **A clone of `main` itself.** The steps were run on the pull-request branches before the merge. After the merge
+  `main` has the same files (checked on GitHub), and *Set up once* was run again on 2026-12-06 with the Python
+  first on the PATH (3.14), but the 16 steps were not repeated on a clone of `main`.
+- **Lab 35** was not run again on 2026-12-06; its numbers are from 2026-12-05. Lab 40 (step 11) and Lab 39 with
+  `--limit 15` (step 16) were run again on 2026-12-06 and gave the numbers above.
 - **`--variations`, `--interpolate` and guidance 15 and above** of the image script.
 - **Timings** are single runs. The image timings changed by a factor of about 1.5 between an idle and a busy
   laptop.
