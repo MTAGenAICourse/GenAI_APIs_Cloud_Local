@@ -26,6 +26,12 @@ run with OpenVINO GenAI. Live demo run sheet: [CustomLLM/README_Custom_Demo.md](
 **Step-by-step reproduction (expected output and timings for every lab) and the instructor's live demo run sheet:
 [README_Reproduce_Demo.md](README_Reproduce_Demo.md).**
 
+For the PAGA-6 session: the demo run sheet with expected output is
+[README_PAGA6_Reproduce_Demo.md](README_PAGA6_Reproduce_Demo.md) (it uses the helper
+[paga6_demo_checks.py](paga6_demo_checks.py)), the speaker notes are
+[PAGA-6_Speaker_Notes.md](PAGA-6_Speaker_Notes.md), and the key points of every slide, next to the slide
+pictures, are in [PAGA-6_Lecture.html](PAGA-6_Lecture.html) (download it and open it in a browser).
+
 ## Labs
 
 Run them in order. Each lab builds on the one before it.
